@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>商標登録出願・検索情報 | 特許庁 - Japan Patent Office</title>
+    <style>
+        /* =========================================================
+           STRICT JAPANESE GOVERNMENT UI RESET
+           ========================================================= */
+        body, div, dl, dt, dd, ul, ol, li, h1, h2, h3, h4, h5, h6, pre, form, fieldset, input, textarea, p, blockquote, th, td {
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            /* Strict JP Gov Fonts */
+            font-family: "ＭＳ Ｐゴシック", "MS PGothic", "メイリオ", Meiryo, Osaka, "ヒラギノ角ゴ Pro W3", sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            font-size: 13px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        a {
+            color: #0000cc;
+            text-decoration: underline;
+        }
+
+        /* =========================================================
+           OFFICIAL HEADER (INPIT / J-PLATPAT)
+           ========================================================= */
+        .site-header {
+            background-color: #003366; /* Authentic JPO Dark Blue */
+            color: #ffffff;
+            /* Header er nicher line ta ektu chikon korlam gov site er moto */
+            border-bottom: 3px solid #ed6d1f; 
+            padding: 8px 10px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-logo {
+            font-size: 18px;
+            font-weight: bold;
+            font-family: Arial, Helvetica, sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .site-sub {
+            font-size: 10px;
+            color: #cccccc;
+            margin-top: 2px;
+        }
+
+        .header-links {
+            font-size: 11px;
+            color: #ffffff;
+        }
+
+        .header-links a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+
+        /* =========================================================
+           FIXED: GLOBAL NAVIGATION TABS (AUTHENTIC JP GOV STYLE)
+           ========================================================= */
+        .global-nav-container {
+            background-color: #e6e6e6;
+            /* Main border nicher dike thakbe */
+            border-bottom: 2px solid #003366; 
+        }
+
+        .global-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            /* Bottom padding diye tab guloke ektu uthiye rakha holo */
+            padding-top: 5px; 
+            padding-left: 5px;
+        }
+
+        .nav-item {
+            padding: 6px 14px;
+            font-size: 12px;
+            color: #333333;
+            text-decoration: none;
+            border: 1px solid #cccccc;
+            border-bottom: none; /* Bottom border nei karon eita main content er sathe milbe */
+            background-color: #f2f2f2;
+            margin-right: 2px;
+            border-radius: 3px 3px 0 0; /* Gov site e tab er opor ta halka round thake */
+        }
+
+        .nav-item.active {
+            background-color: #ffffff;
+            font-weight: bold;
+            color: #000000;
+            border: 1px solid #003366;
+            border-bottom: none;
+            border-top: 3px solid #ed6d1f; /* Orange highlight on top */
+            /* Fixed: Negative margin diye tab take nicher blue border er upor vasiye dewa holo */
+            margin-bottom: -2px; 
+            padding-bottom: 8px; /* Tola ta sadar sathe milanor jonno */
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 6px 10px;
+            font-size: 10px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #dddddd;
+            color: #666666;
+        }
+
+        /* =========================================================
+           MAIN CONTAINER & SEARCH BOX
+           ========================================================= */
+        .main-content {
+            padding: 10px;
+        }
+
+        .page-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #003366;
+            border-left: 4px solid #003366;
+            padding-left: 8px;
+            margin-bottom: 12px;
+            background-color: #f0f4f8;
+            padding-top: 4px;
+            padding-bottom: 4px;
+        }
+
+        .search-container {
+            border: 1px solid #b3b3b3;
+            background-color: #f7f7f7;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .search-table td {
+            padding: 4px 0;
+        }
+
+        .input-text {
+            width: 100%;
+            padding: 4px 6px;
+            border: 1px solid #888888;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            /* Removing any modern input styling */
+            -webkit-appearance: none; 
+            border-radius: 0;
+        }
+
+        .search-select {
+            width: 100%;
+            padding: 4px;
+            font-size: 13px;
+            border: 1px solid #888888;
+            background-color: #ffffff;
+            border-radius: 0;
+        }
+
+        .search-btn-container {
+            text-align: center;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dotted #cccccc;
+        }
+
+        /* Classic Gov Gradient Button */
+        .btn-search {
+            background: linear-gradient(to bottom, #f0f0f0 0%, #d4d4d4 100%);
+            border: 1px solid #888888;
+            color: #000000;
+            padding: 6px 30px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: inherit;
+            /* Box shadow for that old windows 98/XP feel */
+            box-shadow: inset 1px 1px 0px #ffffff, 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-search:active {
+            background: #d4d4d4;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* =========================================================
+           RESULT DATA TABLE (THE CORE GOV DESIGN)
+           ========================================================= */
+        .result-meta {
+            font-size: 11px;
+            color: #333333;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #666666;
+            background-color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid #666666;
+            padding: 8px 6px;
+            vertical-align: top;
+        }
+
+        .data-table th {
+            background-color: #e6f0fa; /* Very specific JPO light blue */
+            color: #000000;
+            font-weight: normal;
+            width: 38%;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .data-table td {
+            width: 62%;
+            font-size: 13px;
+            color: #000000;
+        }
+
+        .td-highlight {
+            font-size: 15px;
+            font-weight: bold;
+            color: #003366;
+            font-family: Arial, sans-serif;
+        }
+
+        .img-box {
+            border: 1px solid #cccccc;
+            padding: 4px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .img-box img {
+            max-width: 100%;
+            max-height: 150px;
+        }
+
+        .sub-text {
+            font-size: 10px;
+            color: #555555;
+            display: block;
+        }
+
+        /* Legal Status specific style used in JP sites */
+        .status-badge {
+            background-color: #ffffff;
+            border: 1px solid #000000;
+            padding: 1px 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* =========================================================
+           CUSTOM CSS-SVG PRINT/PDF BUTTON (NO EMOJIS)
+           ========================================================= */
+        .action-area {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .btn-pdf {
+            background: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 100%);
+            border: 1px solid #999999;
+            color: #333333;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .btn-pdf:active {
+            background: #cccccc;
+            box-shadow: none;
+        }
+
+        /* Custom SVG Icon injected via CSS */
+        .icon-pdf {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            margin-right: 6px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpolyline points='6 9 6 2 18 2 18 9'%3E%3C/polyline%3E%3Cpath d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'%3E%3C/path%3E%3Crect x='6' y='14' width='12' height='8'%3E%3C/rect%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+        .site-footer {
+            background-color: #333333;
+            color: #cccccc;
+            text-align: center;
+            padding: 12px;
+            font-size: 10px;
+            border-top: 2px solid #003366;
+        }
+
+        /* Hide specific elements during loading simulation */
+        #resultBlock {
+            display: block; /* Visible completely by default */
+        }
+        #loadingBlock {
+            display: none;
+            border: 1px solid #cccccc;
+            background-color: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #003366;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-top">
+            <div class="site-logo">J-PlatPat</div>
+            <div class="header-links">
+                <a href="#">English</a> | <a href="#">ヘルプ</a>
+            </div>
+        </div>
+        <div class="site-sub">特許情報プラットフォーム (独立行政法人工業所有権情報・研修館)</div>
+    </header>
+
+    <!-- FIXED: Global Navigation -->
+    <div class="global-nav-container">
+        <div class="global-nav">
+            <a href="#" class="nav-item">特許･実用新案</a>
+            <a href="#" class="nav-item">意匠</a>
+            <a href="#" class="nav-item active">商標</a>
+            <a href="#" class="nav-item">審判</a>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        ホーム &gt; 商標検索 &gt; 商標番号照会 &gt; 照会結果
+    </div>
+
+    <div class="main-content">
+        
+        <div class="page-title">商標番号照会</div>
+
+        <!-- SEARCH AREA (Visible and pre-filled) -->
+        <div class="search-container">
+            <table class="search-table">
+                <tbody>
+                    <tr>
+                        <td style="font-size: 11px; font-weight: bold;">照会対象 (Search Target):</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select class="search-select">
+                                <option>登録番号 (Registration No.)</option>
+                                <option>出願番号 (Application No.)</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 11px; font-weight: bold; padding-top: 8px;">番号 (Number):</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="text" id="searchInput" class="input-text" value="TM-PRW-874521">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="search-btn-container">
+                <button type="button" class="btn-search" onclick="simulateSearch()">照 会</button>
+            </div>
+        </div>
+
+        <!-- LOADING SIMULATOR -->
+        <div id="loadingBlock">
+            システムに照会しています...<br>
+            <span style="color: #666;">(Searching database...)</span>
+        </div>
+
+        <!-- RESULT AREA (Pre-loaded / Visible instantly) -->
+        <div id="resultBlock">
+            
+            <div class="result-meta">
+                <span>検索結果: 1件</span>
+                <span id="extractionDate"></span>
+            </div>
+
+            <!-- STRICT GOVERNMENT DATA TABLE -->
+            <table class="data-table">
+                <tbody>
+                    <tr>
+                        <th>【登録番号】<br><span class="sub-text">Registration Number</span></th>
+                        <td style="font-family: Arial, sans-serif; font-size: 14px;"><strong>第 TM-PRW-874521 号</strong></td>
+                    </tr>
+                    <tr>
+                        <th>【登録日】<br><span class="sub-text">Registration Date</span></th>
+                        <td>令和5年10月15日<br><span class="sub-text">(October 15, 2023)</span></td>
+                    </tr>
+                    <tr>
+                        <th>【商標（検索用）】<br><span class="sub-text">Trademark</span></th>
+                        <td class="td-highlight">ZM BD</td>
+                    </tr>
+                    <tr>
+                        <th>【画像】<br><span class="sub-text">Image</span></th>
+                        <td>
+                            <div class="img-box">
+                                <img src="https://i.ibb.co/HLy4s6d8/FB-IMG-1781599169003.jpg" alt="ZM BD">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>【権利者】<br><span class="sub-text">Right Holder</span></th>
+                        <td>
+                            <span class="sub-text">[氏名又は名称] Name</span>
+                            <strong>Rifat Mahmud</strong>
+                            <div style="margin-top: 6px;"></div>
+                            <span class="sub-text">[住所又は居所] Country</span>
+                            <strong>Japan (日本)</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>【商品及び役務の区分並びに指定商品又は指定役務】<br><span class="sub-text">Goods and Services</span></th>
+                        <td>
+                            <strong>[第3類] (Class 3)</strong><br>
+                            Essential oils, fragrance oils, aromatic oils, personal care oils, natural oils.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>【存続期間満了日】<br><span class="sub-text">Expiration Date</span></th>
+                        <td>令和15年10月15日<br><span class="sub-text">(October 15, 2033)</span></td>
+                    </tr>
+                    <tr>
+                        <th>【法的状態】<br><span class="sub-text">Legal Status</span></th>
+                        <td>
+                            <span class="status-badge">存続 (Active)</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- PDF / PRINT ACTION (Custom CSS Icon, NO EMOJI) -->
+            <div class="action-area">
+                <button type="button" class="btn-pdf" onclick="window.print()">
+                    <span class="icon-pdf"></span> 印刷／PDF保存 (Print/PDF)
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Official Footer -->
+    <footer class="site-footer">
+        <p>Copyright © Japan Platform for Patent Information. All rights reserved.</p>
+        <p style="margin-top: 4px;">独立行政法人工業所有権情報・研修館</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Generate authentic Japanese "Reiwa" timestamp for extraction date
+        const d = new Date();
+        const reiwaYear = d.getFullYear() - 2018; 
+        
+        const jpDate = "令和" + reiwaYear + "年" + 
+                       (d.getMonth() + 1) + "月" + 
+                       d.getDate() + "日 " + 
+                       String(d.getHours()).padStart(2, '0') + ":" + 
+                       String(d.getMinutes()).padStart(2, '0') + " 抽出";
+        
+        document.getElementById('extractionDate').innerText = "抽出日時: " + jpDate;
+
+        // Search logic
+        function simulateSearch() {
+            const input = document.getElementById('searchInput').value.trim();
+            const resBlock = document.getElementById('resultBlock');
+            const loadBlock = document.getElementById('loadingBlock');
+
+            // Hide result, show strict gray loading box
+            resBlock.style.display = 'none';
+            loadBlock.style.display = 'block';
+
+            setTimeout(() => {
+                loadBlock.style.display = 'none';
+                
+                if(input === "TM-PRW-874521") {
+                    resBlock.style.display = 'block';
+                } else {
+                    // Standard Javascript alert
+                    alert("指定された番号に該当する案件がありません。\n(No matching records found.)");
+                    resBlock.style.display = 'none';
+                }
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
